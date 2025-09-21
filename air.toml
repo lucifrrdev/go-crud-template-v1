@@ -1,0 +1,8 @@
+[build]
+  cmd = "go build -o ./tmp/main ."
+  include_ext = ["go","tpl","tmpl","html"]
+  exclude_dir = ["assets","tmp"]
+  bin = "./tmp/main"
+  full_bin = true
+  delay = 200
+  working_dir = "."  # pastikan project root

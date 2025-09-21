@@ -1,0 +1,20 @@
+{{define "menuItem"}}
+<li>
+  <a href="{{.Link}}" class="side-menu__link {{if .Active}}side-menu__link--active{{end}}">
+    <i data-lucide="{{.Icon}}" class="size-4 stroke-[1.5]"></i>
+    <div class="side-menu__link__title">{{.Title}}</div>
+    {{if .Badge}}<div class="side-menu__link__badge">{{.Badge}}</div>{{end}}
+    {{if .Children}}
+      <i data-lucide="chevron-down" class="size-4 side-menu__link__chevron"></i>
+    {{end}}
+  </a>
+
+  {{if .Children}}
+  <ul class="block">
+    {{range .Children}}
+      {{template "menuItem" .}}
+    {{end}}
+  </ul>
+  {{end}}
+</li>
+{{end}}
